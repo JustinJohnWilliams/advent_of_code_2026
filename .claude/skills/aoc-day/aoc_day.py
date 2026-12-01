@@ -19,6 +19,8 @@ Rerun after solving Part One to pick up Part Two and the answer.
 
 --html converts a saved page and skips the input download.
 --stdout prints the README Markdown and writes nothing.
+--ci is for the scheduled workflow: fail unless logged in, and skip the
+     input download (inputs are gitignored, so CI has no use for it).
 """
 
 import argparse
@@ -303,7 +305,7 @@ def get(url, session):
         return r.read().decode("utf-8")
 
 
-def fetch_page(year, day, session):
+def fetch_page(year, day, session, strict=False):
     url = f"{BASE_URL}/{year}/day/{day}"
     if not session:
         print(f"warning: no session cookie ($AOC_SESSION or {TOKEN_FILE}); "
@@ -317,6 +319,8 @@ def fetch_page(year, day, session):
     except urllib.error.URLError as e:
         sys.exit(f"{url}: {e.reason}")
     if session and "please identify yourself" in html:
+        if strict:
+            sys.exit("The session cookie was rejected (expired?); refresh the AOC_SESSION secret.")
         print("warning: the session cookie was rejected (expired?); got the logged-out page.",
               file=sys.stderr)
     return html
@@ -454,6 +458,7 @@ def main():
     ap.add_argument("--year", type=int, default=DEFAULT_YEAR)
     ap.add_argument("--html", type=Path, help="convert a saved page instead of downloading it")
     ap.add_argument("--stdout", action="store_true", help="print the README Markdown and write nothing")
+    ap.add_argument("--ci", action="store_true", help="fail unless logged in; skip the input download")
     args = ap.parse_args()
 
     html = args.html.read_text(encoding="utf-8") if args.html else None
@@ -465,8 +470,10 @@ def main():
         day = default_day(args.year)
 
     session = read_session()
+    if args.ci and not session:
+        sys.exit("--ci needs the AOC_SESSION secret.")
     if html is None:
-        html = fetch_page(args.year, day, session)
+        html = fetch_page(args.year, day, session, strict=args.ci)
 
     main_node = parse_main(html)
     markdown, title, parts, answers = convert(main_node)
@@ -487,8 +494,8 @@ def main():
     else:
         create_once(REPO_ROOT / "examples" / f"{nn}.txt", example, "created from the first example block")
 
-    if args.html:
-        report(REPO_ROOT / "inputs" / f"{nn}.txt", "skipped (--html)")
+    if args.html or args.ci:
+        report(REPO_ROOT / "inputs" / f"{nn}.txt", f"skipped ({'--html' if args.html else '--ci'})")
     else:
         write_input(args.year, day, session)
 

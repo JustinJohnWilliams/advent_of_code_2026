@@ -17,6 +17,8 @@ argument-hint: "[day]"
 | `DayNN.cs` | Solution stub. Created only if missing. |
 | `Program.cs` | `new DayNN("Day NN: Title", "NN.txt", "NN.txt", "", "")` in day order. Added only if missing. |
 
+During the event, `.github/workflows/setup-day.yml` runs this script with `--ci` at unlock time and commits everything but the input. So after a `git pull` the day is usually set up already, and a local run just downloads `inputs/NN.txt` (and later refreshes the README for Part Two).
+
 1. Run from the repo root, with the day if the user gave one (defaults to today's puzzle, US Eastern):
    ```
    python3 .claude/skills/aoc-day/aoc_day.py [DAY]

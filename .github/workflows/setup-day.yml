@@ -1,0 +1,59 @@
+name: Set up today's puzzle
+
+on:
+  schedule:
+    # 09:07 UTC = 3:07am CST on Dec 1-12, a few hours after each puzzle unlocks (11pm CST),
+    # clear of the unlock rush. Off the top of the hour, which GitHub says is its busiest time.
+    - cron: "7 9 1-12 12 *"
+  workflow_dispatch:
+    inputs:
+      day:
+        description: "Day to set up (blank = today's)"
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: setup-day
+  cancel-in-progress: false
+
+jobs:
+  setup:
+    name: Set up day
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup dotnet
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Generate the day's files
+        env:
+          AOC_SESSION: ${{ secrets.AOC_SESSION }}
+          DAY_INPUT: ${{ inputs.day }}
+        run: |
+          DAY="${DAY_INPUT:-$(TZ=America/New_York date +%-d)}"
+          [[ "$DAY" =~ ^[0-9]{1,2}$ ]] || { echo "::error::Day must be a number, got '$DAY'"; exit 1; }
+          DAY=$((10#$DAY))
+          echo "DAY=$(printf '%02d' "$DAY")" >> "$GITHUB_ENV"
+          python3 .claude/skills/aoc-day/aoc_day.py "$DAY" --ci
+
+      - name: Check it builds
+        run: dotnet build -v q
+
+      - name: Commit and push
+        run: |
+          git add README README.md examples Program.cs "Day${DAY}.cs"
+          if git diff --cached --quiet; then
+            echo "Nothing new for day ${DAY}."
+            exit 0
+          fi
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -q -m "Day ${DAY}: Setup"
+          git push
+          git show --stat --format='%h %s' HEAD >> "$GITHUB_STEP_SUMMARY"
