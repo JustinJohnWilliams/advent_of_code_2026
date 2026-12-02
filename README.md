@@ -3,3 +3,4 @@
 [![Results](https://img.shields.io/badge/Results-2026-brightgreen?style=for-the-badge)](https://justinjohnwilliams.github.io/advent_of_code_2026/)
 
 - [01 - Dusty Shed](./README/01.md)
+- [02 - Fulminating Farmland](./README/02.md)
