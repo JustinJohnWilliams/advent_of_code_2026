@@ -1,7 +1,7 @@
 ﻿var days = new IDay[]
 {
-    new Day01("Day 01: Dusty Shed",             "01.txt", "01.txt",     "239018234", "136246968"),
-    new Day02("Day 02: Fulminating Farmland",   "02.txt", "02.txt",     "3315", ""),
+    new Day01("Day 01: Dusty Shed",             "01.txt", "01.txt",     "239018234",    "136246968"),
+    new Day02("Day 02: Fulminating Farmland",   "02.txt", "02.txt",     "3315",         "5407"),
 };
 
 var sb = new StringBuilder();
