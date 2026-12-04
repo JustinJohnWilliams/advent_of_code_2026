@@ -3,6 +3,7 @@
     new Day01("Day 01: Dusty Shed",             "01.txt", "01.txt",     "239018234",    "136246968"),
     new Day02("Day 02: Fulminating Farmland",   "02.txt", "02.txt",     "3315",         "5407"),
     new Day03("Day 03: Foggy Forest",      "03.txt", "03.txt",     "", ""),
+    new Day04("Day 04: Perilous Pier",     "04.txt", "04.txt",     "", ""),
 };
 
 var sb = new StringBuilder();

@@ -5,3 +5,4 @@
 - [01 - Dusty Shed](./README/01.md)
 - [02 - Fulminating Farmland](./README/02.md)
 - [03 - Foggy Forest](./README/03.md)
+- [04 - Perilous Pier](./README/04.md)
