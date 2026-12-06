@@ -7,3 +7,4 @@
 - [03 - Foggy Forest](./README/03.md)
 - [04 - Perilous Pier](./README/04.md)
 - [05 - Rhythmic Factory](./README/05.md)
+- [06 - Obscured Airfield](./README/06.md)
