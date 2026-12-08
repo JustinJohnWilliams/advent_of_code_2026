@@ -7,6 +7,7 @@
     new Day05("Day 05: Rhythmic Factory",  "05.txt", "05.txt",     "", ""),
     new Day06("Day 06: Obscured Airfield", "06.txt", "06.txt",     "", ""),
     new Day07("Day 07: Lava Flows",        "07.txt", "07.txt",     "", ""),
+    new Day08("Day 08: Word Pass",         "08.txt", "08.txt",     "", ""),
 };
 
 var sb = new StringBuilder();

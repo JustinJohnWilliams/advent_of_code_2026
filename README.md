@@ -9,3 +9,4 @@
 - [05 - Rhythmic Factory](./README/05.md)
 - [06 - Obscured Airfield](./README/06.md)
 - [07 - Lava Flows](./README/07.md)
+- [08 - Word Pass](./README/08.md)
