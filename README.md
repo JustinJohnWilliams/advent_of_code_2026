@@ -11,3 +11,4 @@
 - [07 - Lava Flows](./README/07.md)
 - [08 - Word Pass](./README/08.md)
 - [09 - Peaceful Parlor](./README/09.md)
+- [10 - Icy Expanse](./README/10.md)
