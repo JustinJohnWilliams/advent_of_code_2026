@@ -11,6 +11,7 @@
     new Day09("Day 09: Peaceful Parlor",   "09.txt", "09.txt",     "", ""),
     new Day10("Day 10: Icy Expanse",       "10.txt", "10.txt",     "", ""),
     new Day11("Day 11: Sprawling Warehouse", "11.txt", "11.txt",     "", ""),
+    new Day12("Day 12: Unfathomable Workshop", "12.txt", "12.txt",     "", ""),
 };
 
 var sb = new StringBuilder();
